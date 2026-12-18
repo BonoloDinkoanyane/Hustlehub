@@ -1,0 +1,15 @@
+{
+  "name": "hustlehub",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "pnpm --dir api test && pnpm --dir client test",
+    "build": "pnpm --dir client build",
+    "lint": "pnpm --dir api lint && pnpm --dir client lint"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.15.1"
+}

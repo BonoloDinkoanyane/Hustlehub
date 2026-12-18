@@ -1,0 +1,68 @@
+# the three-service stack. MongoDB is internal-only (no published port),
+# the API is reachable only through the client's nginx, and secrets come from this directory's
+# .env file, never from this file
+
+name: hustlehub
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  api:
+    build:
+      context: ./hustlehub/api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      MONGO_URI: mongodb://mongo:27017/hustlehub
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in hustlehub/.env}
+      JWT_EXPIRES_IN: 1h
+      SSL_KEY_PATH: ./certs/server.key
+      SSL_CERT_PATH: ./certs/server.cert
+      TRUST_PROXY: 1
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      LOG_COLLECTOR_URL: ${LOG_COLLECTOR_URL:-}
+      LOG_COLLECTOR_TOKEN: ${LOG_COLLECTOR_TOKEN:-}
+      CORS_ORIGINS: http://localhost:8080
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('https').get({host:'localhost',port:3000,path:'/api/health',rejectUnauthorized:false},(r)=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  client:
+    build:
+      context: ./hustlehub/client
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongo-data:
+
+# Docker, Inc., n.d. Control startup and shutdown order in Compose. [online]
+# Available at: <https://docs.docker.com/compose/how-tos/startup-order> 
+# [Accessed 9 November 2026]

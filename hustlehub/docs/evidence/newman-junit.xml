@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="HustleHub+ API tests" tests="69" time="13.974">
+  <testsuite name="1. Health / Health check" id="38af4b35-96f0-4266-9bd9-79e21b3dae71" timestamp="2026-10-12T20:06:44.897Z" tests="2" failures="0" errors="0" time="0.028">
+    <testcase name="Response never leaks hashes or stack traces" time="0.028" classname="1HealthHealthCheck"/>
+    <testcase name="Status is 200" time="0.028" classname="1HealthHealthCheck"/>
+  </testsuite>
+  <testsuite name="2. Registration / Register freelancer 1" id="82a47a7f-0d45-4084-a194-b9f78d52f7ed" timestamp="2026-10-12T20:06:44.897Z" tests="2" failures="0" errors="0" time="0.470">
+    <testcase name="Response never leaks hashes or stack traces" time="0.470" classname="2RegistrationRegisterFreelancer1"/>
+    <testcase name="Status is 201" time="0.470" classname="2RegistrationRegisterFreelancer1"/>
+  </testsuite>
+  <testsuite name="2. Registration / Register freelancer 2" id="f695e13d-fb96-443a-89f7-bc7187d5b085" timestamp="2026-10-12T20:06:44.897Z" tests="2" failures="0" errors="0" time="0.477">
+    <testcase name="Response never leaks hashes or stack traces" time="0.477" classname="2RegistrationRegisterFreelancer2"/>
+    <testcase name="Status is 201" time="0.477" classname="2RegistrationRegisterFreelancer2"/>
+  </testsuite>
+  <testsuite name="2. Registration / Register client" id="7af50d56-fba2-4ed9-9388-10d2a1d0dbeb" timestamp="2026-10-12T20:06:44.897Z" tests="2" failures="0" errors="0" time="0.519">
+    <testcase name="Response never leaks hashes or stack traces" time="0.519" classname="2RegistrationRegisterClient"/>
+    <testcase name="Status is 201" time="0.519" classname="2RegistrationRegisterClient"/>
+  </testsuite>
+  <testsuite name="2. Registration / Duplicate email is refused" id="fa2f974c-952d-44b3-9117-4b1cde4b5973" timestamp="2026-10-12T20:06:44.897Z" tests="4" failures="0" errors="0" time="0.082">
+    <testcase name="Response never leaks hashes or stack traces" time="0.082" classname="2RegistrationDuplicateEmailIsRefused"/>
+    <testcase name="Status is 409" time="0.082" classname="2RegistrationDuplicateEmailIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.082" classname="2RegistrationDuplicateEmailIsRefused"/>
+    <testcase name="Message mentions &quot;already exists&quot;" time="0.082" classname="2RegistrationDuplicateEmailIsRefused"/>
+  </testsuite>
+  <testsuite name="2. Registration / Weak password is refused" id="71063d83-ddc3-4bdf-a4e0-44f5d94ea1d0" timestamp="2026-10-12T20:06:44.897Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Response never leaks hashes or stack traces" time="0.003" classname="2RegistrationWeakPasswordIsRefused"/>
+    <testcase name="Status is 400" time="0.003" classname="2RegistrationWeakPasswordIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.003" classname="2RegistrationWeakPasswordIsRefused"/>
+    <testcase name="Message mentions &quot;at least 8 characters&quot;" time="0.003" classname="2RegistrationWeakPasswordIsRefused"/>
+  </testsuite>
+  <testsuite name="3. Login and session / Login freelancer 1" id="71d048eb-ff9b-4c7f-bddc-85d9479890e6" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.372">
+    <testcase name="Response never leaks hashes or stack traces" time="0.372" classname="3LoginAndSessionLoginFreelancer1"/>
+    <testcase name="Status is 200" time="0.372" classname="3LoginAndSessionLoginFreelancer1"/>
+    <testcase name="Token returned and stored" time="0.372" classname="3LoginAndSessionLoginFreelancer1"/>
+  </testsuite>
+  <testsuite name="3. Login and session / Login freelancer 2" id="78802dee-66b9-4be2-973c-fe5a133eacf8" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.372">
+    <testcase name="Response never leaks hashes or stack traces" time="0.372" classname="3LoginAndSessionLoginFreelancer2"/>
+    <testcase name="Status is 200" time="0.372" classname="3LoginAndSessionLoginFreelancer2"/>
+    <testcase name="Token returned and stored" time="0.372" classname="3LoginAndSessionLoginFreelancer2"/>
+  </testsuite>
+  <testsuite name="3. Login and session / Login client" id="ff4e6a7f-baac-4d9a-a65e-9093efddf979" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.526">
+    <testcase name="Response never leaks hashes or stack traces" time="0.526" classname="3LoginAndSessionLoginClient"/>
+    <testcase name="Status is 200" time="0.526" classname="3LoginAndSessionLoginClient"/>
+    <testcase name="Token returned and stored" time="0.526" classname="3LoginAndSessionLoginClient"/>
+  </testsuite>
+  <testsuite name="3. Login and session / Login admin (credentials supplied to Newman with --env-var)" id="0cd79d9c-c3cb-419e-8b4f-6b522d869401" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="2" errors="0" time="0.003">
+    <testcase name="Response never leaks hashes or stack traces" time="0.003" classname="3LoginAndSessionLoginAdminCredentialsSuppliedToNewmanWithEnvVar"/>
+    <testcase name="Status is 200" time="0.003" classname="3LoginAndSessionLoginAdminCredentialsSuppliedToNewmanWithEnvVar">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 400">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 69944960-ef9c-4c7c-89b9-bc7405276804.]]>
+        <![CDATA[Collection name: HustleHub+ API tests.]]>
+        <![CDATA[Request name: 3. Login and session / Login admin (credentials supplied to Newman with --env-var).]]>
+        <![CDATA[Test description: Status is 200.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 400.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 400
+   at Object.eval sandbox-script.js:1:10).]]>
+      </failure>
+    </testcase>
+    <testcase name="Token returned and stored" time="0.003" classname="3LoginAndSessionLoginAdminCredentialsSuppliedToNewmanWithEnvVar">
+      <failure type="AssertionFailure" message="expected undefined to be a string">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 69944960-ef9c-4c7c-89b9-bc7405276804.]]>
+        <![CDATA[Collection name: HustleHub+ API tests.]]>
+        <![CDATA[Request name: 3. Login and session / Login admin (credentials supplied to Newman with --env-var).]]>
+        <![CDATA[Test description: Token returned and stored.]]>
+        <![CDATA[Error message: expected undefined to be a string.]]>
+        <![CDATA[Stacktrace: AssertionError: expected undefined to be a string
+   at Object.eval sandbox-script.js:2:10).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="3. Login and session / Current user (client)" id="c107aff6-3701-48f7-87ca-ee8b4660d7e3" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.215">
+    <testcase name="Response never leaks hashes or stack traces" time="0.215" classname="3LoginAndSessionCurrentUserClient"/>
+    <testcase name="Status is 200" time="0.215" classname="3LoginAndSessionCurrentUserClient"/>
+    <testcase name="Role is client and no hash is exposed" time="0.215" classname="3LoginAndSessionCurrentUserClient"/>
+  </testsuite>
+  <testsuite name="3. Login and session / Current user without a token" id="ac2621ca-8255-455f-984f-0d15d41e2f7f" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response never leaks hashes or stack traces" time="0.002" classname="3LoginAndSessionCurrentUserWithoutAToken"/>
+    <testcase name="Status is 401" time="0.002" classname="3LoginAndSessionCurrentUserWithoutAToken"/>
+    <testcase name="Error body uses { success: false }" time="0.002" classname="3LoginAndSessionCurrentUserWithoutAToken"/>
+  </testsuite>
+  <testsuite name="3. Login and session / Current user with a tampered token" id="ba5aa0bc-6852-4df9-9125-8d501d04c128" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response never leaks hashes or stack traces" time="0.002" classname="3LoginAndSessionCurrentUserWithATamperedToken"/>
+    <testcase name="Status is 401" time="0.002" classname="3LoginAndSessionCurrentUserWithATamperedToken"/>
+    <testcase name="Error body uses { success: false }" time="0.002" classname="3LoginAndSessionCurrentUserWithATamperedToken"/>
+  </testsuite>
+  <testsuite name="3. Login and session / Wrong password" id="97153aa3-1bf6-4f64-a40c-c740ea325387" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.379">
+    <testcase name="Response never leaks hashes or stack traces" time="0.379" classname="3LoginAndSessionWrongPassword"/>
+    <testcase name="Status is 401" time="0.379" classname="3LoginAndSessionWrongPassword"/>
+    <testcase name="Error body uses { success: false }" time="0.379" classname="3LoginAndSessionWrongPassword"/>
+  </testsuite>
+  <testsuite name="3. Login and session / Injection-style payload is rejected" id="ac3211f1-93a3-4a9b-af52-fa36ff9ebf28" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response never leaks hashes or stack traces" time="0.002" classname="3LoginAndSessionInjectionStylePayloadIsRejected"/>
+    <testcase name="Status is 400" time="0.002" classname="3LoginAndSessionInjectionStylePayloadIsRejected"/>
+    <testcase name="Error body uses { success: false }" time="0.002" classname="3LoginAndSessionInjectionStylePayloadIsRejected"/>
+  </testsuite>
+  <testsuite name="4. Gigs / List gigs without a token" id="01b6bbcd-e2d1-4fe8-ac1b-f04ef90c28f3" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Response never leaks hashes or stack traces" time="0.002" classname="4GigsListGigsWithoutAToken"/>
+    <testcase name="Status is 401" time="0.002" classname="4GigsListGigsWithoutAToken"/>
+    <testcase name="Error body uses { success: false }" time="0.002" classname="4GigsListGigsWithoutAToken"/>
+  </testsuite>
+  <testsuite name="4. Gigs / Client cannot create a gig" id="2668d0a3-f016-4542-ab99-d9085d6c5d6f" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.085">
+    <testcase name="Response never leaks hashes or stack traces" time="0.085" classname="4GigsClientCannotCreateAGig"/>
+    <testcase name="Status is 403" time="0.085" classname="4GigsClientCannotCreateAGig"/>
+    <testcase name="Error body uses { success: false }" time="0.085" classname="4GigsClientCannotCreateAGig"/>
+  </testsuite>
+  <testsuite name="4. Gigs / Freelancer 1 creates a gig" id="e1ba1936-8d21-4d57-b198-aedf50b196c3" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.177">
+    <testcase name="Response never leaks hashes or stack traces" time="0.177" classname="4GigsFreelancer1CreatesAGig"/>
+    <testcase name="Status is 201" time="0.177" classname="4GigsFreelancer1CreatesAGig"/>
+    <testcase name="Gig stored with a numeric price" time="0.177" classname="4GigsFreelancer1CreatesAGig"/>
+  </testsuite>
+  <testsuite name="4. Gigs / Script tag in the title is rejected" id="2a86214e-dc3d-42e4-99b8-8f4d737a3eea" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.123">
+    <testcase name="Response never leaks hashes or stack traces" time="0.123" classname="4GigsScriptTagInTheTitleIsRejected"/>
+    <testcase name="Status is 400" time="0.123" classname="4GigsScriptTagInTheTitleIsRejected"/>
+    <testcase name="Error body uses { success: false }" time="0.123" classname="4GigsScriptTagInTheTitleIsRejected"/>
+  </testsuite>
+  <testsuite name="4. Gigs / Price sent as a string is rejected" id="50183207-25c9-48f0-a06b-189b9dbbad0f" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.086">
+    <testcase name="Response never leaks hashes or stack traces" time="0.086" classname="4GigsPriceSentAsAStringIsRejected"/>
+    <testcase name="Status is 400" time="0.086" classname="4GigsPriceSentAsAStringIsRejected"/>
+    <testcase name="Error body uses { success: false }" time="0.086" classname="4GigsPriceSentAsAStringIsRejected"/>
+  </testsuite>
+  <testsuite name="4. Gigs / Client lists gigs" id="2a66cc5f-74d7-4f65-8a4c-d69471c12d58" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.198">
+    <testcase name="Response never leaks hashes or stack traces" time="0.198" classname="4GigsClientListsGigs"/>
+    <testcase name="Status is 200" time="0.198" classname="4GigsClientListsGigs"/>
+    <testcase name="gigs contains the expected id" time="0.198" classname="4GigsClientListsGigs"/>
+  </testsuite>
+  <testsuite name="4. Gigs / Get one gig" id="6f29cbb4-5bce-462c-bcb0-224ebda99068" timestamp="2026-10-12T20:06:44.897Z" tests="2" failures="0" errors="0" time="0.192">
+    <testcase name="Response never leaks hashes or stack traces" time="0.192" classname="4GigsGetOneGig"/>
+    <testcase name="Status is 200" time="0.192" classname="4GigsGetOneGig"/>
+  </testsuite>
+  <testsuite name="4. Gigs / Malformed gig id" id="095c2c57-5eda-4d95-8c2d-9edfd391dbd9" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.074">
+    <testcase name="Response never leaks hashes or stack traces" time="0.074" classname="4GigsMalformedGigId"/>
+    <testcase name="Status is 400" time="0.074" classname="4GigsMalformedGigId"/>
+    <testcase name="Error body uses { success: false }" time="0.074" classname="4GigsMalformedGigId"/>
+  </testsuite>
+  <testsuite name="4. Gigs / Unknown gig id" id="a7aa525a-0e64-4632-b868-d537c9eb1c89" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.141">
+    <testcase name="Response never leaks hashes or stack traces" time="0.141" classname="4GigsUnknownGigId"/>
+    <testcase name="Status is 404" time="0.141" classname="4GigsUnknownGigId"/>
+    <testcase name="Error body uses { success: false }" time="0.141" classname="4GigsUnknownGigId"/>
+  </testsuite>
+  <testsuite name="4. Gigs / Freelancer 2 cannot update the gig" id="740fd759-45f1-43dc-96f3-0a7611f75408" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.251">
+    <testcase name="Response never leaks hashes or stack traces" time="0.251" classname="4GigsFreelancer2CannotUpdateTheGig"/>
+    <testcase name="Status is 403" time="0.251" classname="4GigsFreelancer2CannotUpdateTheGig"/>
+    <testcase name="Error body uses { success: false }" time="0.251" classname="4GigsFreelancer2CannotUpdateTheGig"/>
+  </testsuite>
+  <testsuite name="4. Gigs / Freelancer 2 cannot delete the gig" id="07acc489-ef72-454d-8a39-b6f1e6c18fc5" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.149">
+    <testcase name="Response never leaks hashes or stack traces" time="0.149" classname="4GigsFreelancer2CannotDeleteTheGig"/>
+    <testcase name="Status is 403" time="0.149" classname="4GigsFreelancer2CannotDeleteTheGig"/>
+    <testcase name="Error body uses { success: false }" time="0.149" classname="4GigsFreelancer2CannotDeleteTheGig"/>
+  </testsuite>
+  <testsuite name="4. Gigs / Owner updates their own gig" id="6015e33f-8a9b-496b-b0ab-3d62bb7b250f" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.353">
+    <testcase name="Response never leaks hashes or stack traces" time="0.353" classname="4GigsOwnerUpdatesTheirOwnGig"/>
+    <testcase name="Status is 200" time="0.353" classname="4GigsOwnerUpdatesTheirOwnGig"/>
+    <testcase name="Price is now 300" time="0.353" classname="4GigsOwnerUpdatesTheirOwnGig"/>
+  </testsuite>
+  <testsuite name="4. Gigs / Freelancer 1 sees the gig under My gigs" id="df74edc0-32c0-4194-98c9-d72e73f8b351" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.139">
+    <testcase name="Response never leaks hashes or stack traces" time="0.139" classname="4GigsFreelancer1SeesTheGigUnderMyGigs"/>
+    <testcase name="Status is 200" time="0.139" classname="4GigsFreelancer1SeesTheGigUnderMyGigs"/>
+    <testcase name="gigs contains the expected id" time="0.139" classname="4GigsFreelancer1SeesTheGigUnderMyGigs"/>
+  </testsuite>
+  <testsuite name="4. Gigs / Freelancer 2 does not see it under My gigs" id="88e6c409-19c1-4932-a0df-bef3b90168d9" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.149">
+    <testcase name="Response never leaks hashes or stack traces" time="0.149" classname="4GigsFreelancer2DoesNotSeeItUnderMyGigs"/>
+    <testcase name="Status is 200" time="0.149" classname="4GigsFreelancer2DoesNotSeeItUnderMyGigs"/>
+    <testcase name="gigs does not contain the expected id" time="0.149" classname="4GigsFreelancer2DoesNotSeeItUnderMyGigs"/>
+  </testsuite>
+  <testsuite name="5. Bookings and transactions / Freelancer cannot book" id="2565e0e8-2e7f-48c3-ba56-3329e1467f62" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.093">
+    <testcase name="Response never leaks hashes or stack traces" time="0.093" classname="5BookingsAndTransactionsFreelancerCannotBook"/>
+    <testcase name="Status is 403" time="0.093" classname="5BookingsAndTransactionsFreelancerCannotBook"/>
+    <testcase name="Error body uses { success: false }" time="0.093" classname="5BookingsAndTransactionsFreelancerCannotBook"/>
+  </testsuite>
+  <testsuite name="5. Bookings and transactions / Client books the gig" id="99668da3-ef9c-45bb-b383-644911058fcd" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.401">
+    <testcase name="Response never leaks hashes or stack traces" time="0.401" classname="5BookingsAndTransactionsClientBooksTheGig"/>
+    <testcase name="Status is 201" time="0.401" classname="5BookingsAndTransactionsClientBooksTheGig"/>
+    <testcase name="Booking confirmed and transaction recorded at the stored price" time="0.401" classname="5BookingsAndTransactionsClientBooksTheGig"/>
+  </testsuite>
+  <testsuite name="5. Bookings and transactions / Malformed gigId is rejected" id="451b99f3-9f22-4e0c-9c96-187859e1da30" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.079">
+    <testcase name="Response never leaks hashes or stack traces" time="0.079" classname="5BookingsAndTransactionsMalformedGigIdIsRejected"/>
+    <testcase name="Status is 400" time="0.079" classname="5BookingsAndTransactionsMalformedGigIdIsRejected"/>
+    <testcase name="Error body uses { success: false }" time="0.079" classname="5BookingsAndTransactionsMalformedGigIdIsRejected"/>
+  </testsuite>
+  <testsuite name="5. Bookings and transactions / Unknown gig returns 404" id="43a5d09b-6cb2-47fd-8f60-937ed50ab5b3" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.248">
+    <testcase name="Response never leaks hashes or stack traces" time="0.248" classname="5BookingsAndTransactionsUnknownGigReturns404"/>
+    <testcase name="Status is 404" time="0.248" classname="5BookingsAndTransactionsUnknownGigReturns404"/>
+    <testcase name="Error body uses { success: false }" time="0.248" classname="5BookingsAndTransactionsUnknownGigReturns404"/>
+  </testsuite>
+  <testsuite name="5. Bookings and transactions / Client sees the booking" id="b7d3b7ce-a332-4c82-99de-c408cc0057de" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.351">
+    <testcase name="Response never leaks hashes or stack traces" time="0.351" classname="5BookingsAndTransactionsClientSeesTheBooking"/>
+    <testcase name="Status is 200" time="0.351" classname="5BookingsAndTransactionsClientSeesTheBooking"/>
+    <testcase name="bookings contains the expected id" time="0.351" classname="5BookingsAndTransactionsClientSeesTheBooking"/>
+  </testsuite>
+  <testsuite name="5. Bookings and transactions / Freelancer 1 sees the booking received" id="645e030c-be5e-419c-81bb-a650474a11a5" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.261">
+    <testcase name="Response never leaks hashes or stack traces" time="0.261" classname="5BookingsAndTransactionsFreelancer1SeesTheBookingReceived"/>
+    <testcase name="Status is 200" time="0.261" classname="5BookingsAndTransactionsFreelancer1SeesTheBookingReceived"/>
+    <testcase name="bookings contains the expected id" time="0.261" classname="5BookingsAndTransactionsFreelancer1SeesTheBookingReceived"/>
+  </testsuite>
+  <testsuite name="5. Bookings and transactions / Freelancer 2 does not see it" id="7feb5eaa-0235-494d-a9db-bcd9d4e30afc" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.302">
+    <testcase name="Response never leaks hashes or stack traces" time="0.302" classname="5BookingsAndTransactionsFreelancer2DoesNotSeeIt"/>
+    <testcase name="Status is 200" time="0.302" classname="5BookingsAndTransactionsFreelancer2DoesNotSeeIt"/>
+    <testcase name="bookings does not contain the expected id" time="0.302" classname="5BookingsAndTransactionsFreelancer2DoesNotSeeIt"/>
+  </testsuite>
+  <testsuite name="5. Bookings and transactions / Client sees one transaction of 300" id="697dcdf3-ca01-4ad8-857a-6a43b1ff475f" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.151">
+    <testcase name="Response never leaks hashes or stack traces" time="0.151" classname="5BookingsAndTransactionsClientSeesOneTransactionOf300"/>
+    <testcase name="Status is 200" time="0.151" classname="5BookingsAndTransactionsClientSeesOneTransactionOf300"/>
+    <testcase name="One transaction of 300" time="0.151" classname="5BookingsAndTransactionsClientSeesOneTransactionOf300"/>
+  </testsuite>
+  <testsuite name="5. Bookings and transactions / Freelancer 1 income is 300 from 1 booking" id="8d524317-9c8d-4db1-b6c5-84a149e02abc" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.148">
+    <testcase name="Response never leaks hashes or stack traces" time="0.148" classname="5BookingsAndTransactionsFreelancer1IncomeIs300From1Booking"/>
+    <testcase name="Status is 200" time="0.148" classname="5BookingsAndTransactionsFreelancer1IncomeIs300From1Booking"/>
+    <testcase name="Total and count are correct" time="0.148" classname="5BookingsAndTransactionsFreelancer1IncomeIs300From1Booking"/>
+  </testsuite>
+  <testsuite name="5. Bookings and transactions / Freelancer 2 income is zero" id="fb901624-0c72-4288-83c7-6bc6817a5a6a" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.206">
+    <testcase name="Response never leaks hashes or stack traces" time="0.206" classname="5BookingsAndTransactionsFreelancer2IncomeIsZero"/>
+    <testcase name="Status is 200" time="0.206" classname="5BookingsAndTransactionsFreelancer2IncomeIsZero"/>
+    <testcase name="Nothing earned" time="0.206" classname="5BookingsAndTransactionsFreelancer2IncomeIsZero"/>
+  </testsuite>
+  <testsuite name="5. Bookings and transactions / Client cannot read income" id="bf29739d-8873-4c34-a76e-cecc1926421c" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.077">
+    <testcase name="Response never leaks hashes or stack traces" time="0.077" classname="5BookingsAndTransactionsClientCannotReadIncome"/>
+    <testcase name="Status is 403" time="0.077" classname="5BookingsAndTransactionsClientCannotReadIncome"/>
+    <testcase name="Error body uses { success: false }" time="0.077" classname="5BookingsAndTransactionsClientCannotReadIncome"/>
+  </testsuite>
+  <testsuite name="6. Admin and RBAC / Client cannot list users" id="fc252dd4-9b6f-4dcf-8775-202522f972e7" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.079">
+    <testcase name="Response never leaks hashes or stack traces" time="0.079" classname="6AdminAndRbacClientCannotListUsers"/>
+    <testcase name="Status is 403" time="0.079" classname="6AdminAndRbacClientCannotListUsers"/>
+    <testcase name="Error body uses { success: false }" time="0.079" classname="6AdminAndRbacClientCannotListUsers"/>
+  </testsuite>
+  <testsuite name="6. Admin and RBAC / Freelancer cannot list users" id="f6162f8d-196e-49c5-99c9-ccbefc709aae" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.083">
+    <testcase name="Response never leaks hashes or stack traces" time="0.083" classname="6AdminAndRbacFreelancerCannotListUsers"/>
+    <testcase name="Status is 403" time="0.083" classname="6AdminAndRbacFreelancerCannotListUsers"/>
+    <testcase name="Error body uses { success: false }" time="0.083" classname="6AdminAndRbacFreelancerCannotListUsers"/>
+  </testsuite>
+  <testsuite name="6. Admin and RBAC / Admin lists users" id="371b84e2-47ef-45a5-a80d-2d958ef88118" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="2" errors="0" time="0.002">
+    <testcase name="Response never leaks hashes or stack traces" time="0.002" classname="6AdminAndRbacAdminListsUsers"/>
+    <testcase name="Status is 200" time="0.002" classname="6AdminAndRbacAdminListsUsers">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 69944960-ef9c-4c7c-89b9-bc7405276804.]]>
+        <![CDATA[Collection name: HustleHub+ API tests.]]>
+        <![CDATA[Request name: 6. Admin and RBAC / Admin lists users.]]>
+        <![CDATA[Test description: Status is 200.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:43).]]>
+      </failure>
+    </testcase>
+    <testcase name="Users returned without password hashes" time="0.002" classname="6AdminAndRbacAdminListsUsers">
+      <failure type="AssertionFailure" message="expected undefined to be an array">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 69944960-ef9c-4c7c-89b9-bc7405276804.]]>
+        <![CDATA[Collection name: HustleHub+ API tests.]]>
+        <![CDATA[Request name: 6. Admin and RBAC / Admin lists users.]]>
+        <![CDATA[Test description: Users returned without password hashes.]]>
+        <![CDATA[Error message: expected undefined to be an array.]]>
+        <![CDATA[Stacktrace: AssertionError: expected undefined to be an array
+   at Object.eval sandbox-script.js:2:43).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="6. Admin and RBAC / Freelancer 1 creates a second gig" id="5158b9ad-3b77-474e-9d88-f028d51aa6c1" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.198">
+    <testcase name="Response never leaks hashes or stack traces" time="0.198" classname="6AdminAndRbacFreelancer1CreatesASecondGig"/>
+    <testcase name="Status is 201" time="0.198" classname="6AdminAndRbacFreelancer1CreatesASecondGig"/>
+    <testcase name="Gig id stored" time="0.198" classname="6AdminAndRbacFreelancer1CreatesASecondGig"/>
+  </testsuite>
+  <testsuite name="6. Admin and RBAC / Admin deletes that gig (moderation)" id="d5a91e15-cd9b-4470-9cc5-2c78220f2115" timestamp="2026-10-12T20:06:44.897Z" tests="2" failures="1" errors="0" time="0.002">
+    <testcase name="Response never leaks hashes or stack traces" time="0.002" classname="6AdminAndRbacAdminDeletesThatGigModeration"/>
+    <testcase name="Status is 200" time="0.002" classname="6AdminAndRbacAdminDeletesThatGigModeration">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 69944960-ef9c-4c7c-89b9-bc7405276804.]]>
+        <![CDATA[Collection name: HustleHub+ API tests.]]>
+        <![CDATA[Request name: 6. Admin and RBAC / Admin deletes that gig (moderation).]]>
+        <![CDATA[Test description: Status is 200.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:45).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="6. Admin and RBAC / Deleted gig is gone" id="9b79241e-3d6f-4ac3-a103-df58866820cc" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="2" errors="0" time="0.160">
+    <testcase name="Response never leaks hashes or stack traces" time="0.160" classname="6AdminAndRbacDeletedGigIsGone"/>
+    <testcase name="Status is 404" time="0.160" classname="6AdminAndRbacDeletedGigIsGone">
+      <failure type="AssertionFailure" message="expected response to have status code 404 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 69944960-ef9c-4c7c-89b9-bc7405276804.]]>
+        <![CDATA[Collection name: HustleHub+ API tests.]]>
+        <![CDATA[Request name: 6. Admin and RBAC / Deleted gig is gone.]]>
+        <![CDATA[Test description: Status is 404.]]>
+        <![CDATA[Error message: expected response to have status code 404 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 404 but got 200
+   at Object.eval sandbox-script.js:1:46).]]>
+      </failure>
+    </testcase>
+    <testcase name="Error body uses { success: false }" time="0.160" classname="6AdminAndRbacDeletedGigIsGone">
+      <failure type="AssertionFailure" message="expected true to deeply equal false">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 69944960-ef9c-4c7c-89b9-bc7405276804.]]>
+        <![CDATA[Collection name: HustleHub+ API tests.]]>
+        <![CDATA[Request name: 6. Admin and RBAC / Deleted gig is gone.]]>
+        <![CDATA[Test description: Error body uses { success: false }.]]>
+        <![CDATA[Error message: expected true to deeply equal false.]]>
+        <![CDATA[Stacktrace: AssertionError: expected true to deeply equal false
+   at Object.eval sandbox-script.js:2:46).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 4 of 20 is allowed (duplicate is refused)" id="df976bfc-0e65-4451-bf5f-61f569a392e4" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.311">
+    <testcase name="Response never leaks hashes or stack traces" time="0.311" classname="7RateLimitingRunsLastBooking4Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.311" classname="7RateLimitingRunsLastBooking4Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.311" classname="7RateLimitingRunsLastBooking4Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 5 of 20 is allowed (duplicate is refused)" id="e9b0a1b6-6250-427c-badb-5935db97d08b" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.207">
+    <testcase name="Response never leaks hashes or stack traces" time="0.207" classname="7RateLimitingRunsLastBooking5Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.207" classname="7RateLimitingRunsLastBooking5Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.207" classname="7RateLimitingRunsLastBooking5Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 6 of 20 is allowed (duplicate is refused)" id="545b5b38-6f98-4f2d-b6ff-6ccd77f499df" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.300">
+    <testcase name="Response never leaks hashes or stack traces" time="0.300" classname="7RateLimitingRunsLastBooking6Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.300" classname="7RateLimitingRunsLastBooking6Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.300" classname="7RateLimitingRunsLastBooking6Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 7 of 20 is allowed (duplicate is refused)" id="0a2bd70b-eb3e-413b-ad5a-162a376d4392" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.259">
+    <testcase name="Response never leaks hashes or stack traces" time="0.259" classname="7RateLimitingRunsLastBooking7Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.259" classname="7RateLimitingRunsLastBooking7Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.259" classname="7RateLimitingRunsLastBooking7Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 8 of 20 is allowed (duplicate is refused)" id="f1d5a4b7-b3d9-4822-b897-4ba59f8be010" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.299">
+    <testcase name="Response never leaks hashes or stack traces" time="0.299" classname="7RateLimitingRunsLastBooking8Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.299" classname="7RateLimitingRunsLastBooking8Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.299" classname="7RateLimitingRunsLastBooking8Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 9 of 20 is allowed (duplicate is refused)" id="c53c103e-1e31-4a1f-bfd3-41efbdd0b07d" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.244">
+    <testcase name="Response never leaks hashes or stack traces" time="0.244" classname="7RateLimitingRunsLastBooking9Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.244" classname="7RateLimitingRunsLastBooking9Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.244" classname="7RateLimitingRunsLastBooking9Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 10 of 20 is allowed (duplicate is refused)" id="26531f60-dbac-4bfd-b149-094adf764312" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.332">
+    <testcase name="Response never leaks hashes or stack traces" time="0.332" classname="7RateLimitingRunsLastBooking10Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.332" classname="7RateLimitingRunsLastBooking10Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.332" classname="7RateLimitingRunsLastBooking10Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 11 of 20 is allowed (duplicate is refused)" id="f08dadd6-d6f1-484d-9ac2-5c73be90abf3" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.272">
+    <testcase name="Response never leaks hashes or stack traces" time="0.272" classname="7RateLimitingRunsLastBooking11Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.272" classname="7RateLimitingRunsLastBooking11Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.272" classname="7RateLimitingRunsLastBooking11Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 12 of 20 is allowed (duplicate is refused)" id="1b195e16-6e7b-468e-9e8d-e58d60c0acfd" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.281">
+    <testcase name="Response never leaks hashes or stack traces" time="0.281" classname="7RateLimitingRunsLastBooking12Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.281" classname="7RateLimitingRunsLastBooking12Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.281" classname="7RateLimitingRunsLastBooking12Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 13 of 20 is allowed (duplicate is refused)" id="ae82bccc-28de-4ad3-ba11-f563dba08d38" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.294">
+    <testcase name="Response never leaks hashes or stack traces" time="0.294" classname="7RateLimitingRunsLastBooking13Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.294" classname="7RateLimitingRunsLastBooking13Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.294" classname="7RateLimitingRunsLastBooking13Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 14 of 20 is allowed (duplicate is refused)" id="f18f4991-f1aa-482f-8290-23364031153e" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.262">
+    <testcase name="Response never leaks hashes or stack traces" time="0.262" classname="7RateLimitingRunsLastBooking14Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.262" classname="7RateLimitingRunsLastBooking14Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.262" classname="7RateLimitingRunsLastBooking14Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 15 of 20 is allowed (duplicate is refused)" id="15adac9c-89e4-4b86-8795-ed998619b595" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.314">
+    <testcase name="Response never leaks hashes or stack traces" time="0.314" classname="7RateLimitingRunsLastBooking15Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.314" classname="7RateLimitingRunsLastBooking15Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.314" classname="7RateLimitingRunsLastBooking15Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 16 of 20 is allowed (duplicate is refused)" id="7d2ff068-e9c3-4f06-ab2b-dcc164442568" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.223">
+    <testcase name="Response never leaks hashes or stack traces" time="0.223" classname="7RateLimitingRunsLastBooking16Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.223" classname="7RateLimitingRunsLastBooking16Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.223" classname="7RateLimitingRunsLastBooking16Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 17 of 20 is allowed (duplicate is refused)" id="34a08110-709a-4fe5-87ec-722a8a285fa1" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.238">
+    <testcase name="Response never leaks hashes or stack traces" time="0.238" classname="7RateLimitingRunsLastBooking17Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.238" classname="7RateLimitingRunsLastBooking17Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.238" classname="7RateLimitingRunsLastBooking17Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 18 of 20 is allowed (duplicate is refused)" id="39444e44-6282-4534-99fa-8685bb4b6447" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.248">
+    <testcase name="Response never leaks hashes or stack traces" time="0.248" classname="7RateLimitingRunsLastBooking18Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.248" classname="7RateLimitingRunsLastBooking18Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.248" classname="7RateLimitingRunsLastBooking18Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 19 of 20 is allowed (duplicate is refused)" id="0cf8f931-465d-4147-bb76-17e2e5380ef9" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.269">
+    <testcase name="Response never leaks hashes or stack traces" time="0.269" classname="7RateLimitingRunsLastBooking19Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.269" classname="7RateLimitingRunsLastBooking19Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.269" classname="7RateLimitingRunsLastBooking19Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking 20 of 20 is allowed (duplicate is refused)" id="7db3050b-d5c7-44a0-80ac-cfde026ca49a" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.240">
+    <testcase name="Response never leaks hashes or stack traces" time="0.240" classname="7RateLimitingRunsLastBooking20Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Status is 409" time="0.240" classname="7RateLimitingRunsLastBooking20Of20IsAllowedDuplicateIsRefused"/>
+    <testcase name="Error body uses { success: false }" time="0.240" classname="7RateLimitingRunsLastBooking20Of20IsAllowedDuplicateIsRefused"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Booking over the limit returns 429" id="a371cc95-1094-4928-80c5-cc6f20b1e188" timestamp="2026-10-12T20:06:44.897Z" tests="4" failures="0" errors="0" time="0.220">
+    <testcase name="Response never leaks hashes or stack traces" time="0.220" classname="7RateLimitingRunsLastBookingOverTheLimitReturns429"/>
+    <testcase name="Status is 429" time="0.220" classname="7RateLimitingRunsLastBookingOverTheLimitReturns429"/>
+    <testcase name="Error body uses { success: false }" time="0.220" classname="7RateLimitingRunsLastBookingOverTheLimitReturns429"/>
+    <testcase name="Message mentions &quot;Too many&quot;" time="0.220" classname="7RateLimitingRunsLastBookingOverTheLimitReturns429"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Registration over the limit returns 429" id="0f69cace-b3ba-4f05-81e8-f40a79860dc7" timestamp="2026-10-12T20:06:44.897Z" tests="4" failures="0" errors="0" time="0.001">
+    <testcase name="Response never leaks hashes or stack traces" time="0.001" classname="7RateLimitingRunsLastRegistrationOverTheLimitReturns429"/>
+    <testcase name="Status is 429" time="0.001" classname="7RateLimitingRunsLastRegistrationOverTheLimitReturns429"/>
+    <testcase name="Error body uses { success: false }" time="0.001" classname="7RateLimitingRunsLastRegistrationOverTheLimitReturns429"/>
+    <testcase name="Message mentions &quot;Too many&quot;" time="0.001" classname="7RateLimitingRunsLastRegistrationOverTheLimitReturns429"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Wrong password, failed attempt 3 of 5" id="2fb46ced-dbea-4fb1-848f-5abc9c77be9a" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.375">
+    <testcase name="Response never leaks hashes or stack traces" time="0.375" classname="7RateLimitingRunsLastWrongPasswordFailedAttempt3Of5"/>
+    <testcase name="Status is 401" time="0.375" classname="7RateLimitingRunsLastWrongPasswordFailedAttempt3Of5"/>
+    <testcase name="Error body uses { success: false }" time="0.375" classname="7RateLimitingRunsLastWrongPasswordFailedAttempt3Of5"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Wrong password, failed attempt 4 of 5" id="71058337-7994-4c88-ac82-108504d5869d" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="0" errors="0" time="0.371">
+    <testcase name="Response never leaks hashes or stack traces" time="0.371" classname="7RateLimitingRunsLastWrongPasswordFailedAttempt4Of5"/>
+    <testcase name="Status is 401" time="0.371" classname="7RateLimitingRunsLastWrongPasswordFailedAttempt4Of5"/>
+    <testcase name="Error body uses { success: false }" time="0.371" classname="7RateLimitingRunsLastWrongPasswordFailedAttempt4Of5"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Wrong password, failed attempt 5 of 5" id="bb44bace-1e2f-487d-a716-182f1ff53174" timestamp="2026-10-12T20:06:44.897Z" tests="3" failures="1" errors="0" time="0.001">
+    <testcase name="Response never leaks hashes or stack traces" time="0.001" classname="7RateLimitingRunsLastWrongPasswordFailedAttempt5Of5"/>
+    <testcase name="Status is 401" time="0.001" classname="7RateLimitingRunsLastWrongPasswordFailedAttempt5Of5">
+      <failure type="AssertionFailure" message="expected response to have status code 401 but got 429">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 69944960-ef9c-4c7c-89b9-bc7405276804.]]>
+        <![CDATA[Collection name: HustleHub+ API tests.]]>
+        <![CDATA[Request name: 7. Rate limiting (runs last) / Wrong password, failed attempt 5 of 5.]]>
+        <![CDATA[Test description: Status is 401.]]>
+        <![CDATA[Error message: expected response to have status code 401 but got 429.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 401 but got 429
+   at Object.eval sandbox-script.js:1:68).]]>
+      </failure>
+    </testcase>
+    <testcase name="Error body uses { success: false }" time="0.001" classname="7RateLimitingRunsLastWrongPasswordFailedAttempt5Of5"/>
+  </testsuite>
+  <testsuite name="7. Rate limiting (runs last) / Login over the limit returns 429" id="6bdf9548-0dde-426b-8040-e42e7c2d0a5e" timestamp="2026-10-12T20:06:44.897Z" tests="4" failures="0" errors="0" time="0.001">
+    <testcase name="Response never leaks hashes or stack traces" time="0.001" classname="7RateLimitingRunsLastLoginOverTheLimitReturns429"/>
+    <testcase name="Status is 429" time="0.001" classname="7RateLimitingRunsLastLoginOverTheLimitReturns429"/>
+    <testcase name="Error body uses { success: false }" time="0.001" classname="7RateLimitingRunsLastLoginOverTheLimitReturns429"/>
+    <testcase name="Message mentions &quot;Too many&quot;" time="0.001" classname="7RateLimitingRunsLastLoginOverTheLimitReturns429"/>
+  </testsuite>
+</testsuites>
